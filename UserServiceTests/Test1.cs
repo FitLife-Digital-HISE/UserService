@@ -35,11 +35,9 @@ public sealed class CreateUser
             Telephone = "44556677",
             Role = Roles.Member
         };
-
         _mockRepository
             .Setup(r => r.GetByEmail(newUser.Email))
             .Returns((User)null);
-
         // Act
         var result = _controller.CreateUser(newUser);
 
