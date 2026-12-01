@@ -2,6 +2,8 @@
 Microsoft Visual Studio Solution File, Format Version 12.00
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "UserService", "UserService\UserService.csproj", "{D14B6F4D-4680-410B-88E2-EA92BA66E42B}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "UserServiceTests", "UserServiceTests\UserServiceTests.csproj", "{209B7F04-BFDE-4652-83E9-B89EC65F2867}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -12,5 +14,9 @@ Global
 		{D14B6F4D-4680-410B-88E2-EA92BA66E42B}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{D14B6F4D-4680-410B-88E2-EA92BA66E42B}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{D14B6F4D-4680-410B-88E2-EA92BA66E42B}.Release|Any CPU.Build.0 = Release|Any CPU
+		{209B7F04-BFDE-4652-83E9-B89EC65F2867}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{209B7F04-BFDE-4652-83E9-B89EC65F2867}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{209B7F04-BFDE-4652-83E9-B89EC65F2867}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{209B7F04-BFDE-4652-83E9-B89EC65F2867}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 EndGlobal
