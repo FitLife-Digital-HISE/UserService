@@ -8,7 +8,7 @@ public class User
     public User Id { get; set; }
     public string Name { get; set; }
     public string Email { get; set; }
-    public int Phone { get; set; }
+    public int Telephone { get; set; }
     public Roles Role { get; set; }
 }
 
