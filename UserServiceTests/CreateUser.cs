@@ -38,10 +38,15 @@ public sealed class CreateUser
         _mockRepository
             .Setup(r => r.GetByEmail(newUser.Email))
             .Returns((User)null);
+        
+        _mockRepository
+            .Setup(r => r.Add(newUser))
+            .Returns(newUser);
+        
         // Act
         var result = _controller.CreateUser(newUser);
 
         // Assert
-        Assert.IsInstanceOfType(result, typeof(OkObjectResult));
+        Assert.IsInstanceOfType(result.Result, typeof(OkObjectResult));
     }
 }
