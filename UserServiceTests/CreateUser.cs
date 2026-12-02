@@ -24,28 +24,25 @@ public sealed class CreateUser
     }
     
     [TestMethod]
-    public void ValidRegistration()
+    public async Task ValidRegistration()
     {
         // Arrange
-        var newUser = new User
-        {
-            Id = 4,
-            Name = "Maria Sørensen",
-            Email = "maria@mail.dk",
-            Telephone = "44556677",
-            Role = Roles.Member
-        };
+        var newUser = new User(
+            4,
+            "Maria Sørensen",
+            "maria@mail.dk",
+            "44556677",
+            User.Roles.Member
+        );
         _mockRepository
             .Setup(r => r.GetByEmail(newUser.Email))
-            .Returns((User)null);
+            .ReturnsAsync((User)null);
         
         _mockRepository
             .Setup(r => r.Add(newUser))
-            .Returns(newUser);
-        
+            .ReturnsAsync(newUser);
         // Act
-        var result = _controller.CreateUser(newUser);
-
+        var result = await _controller.CreateUser(newUser);
         // Assert
         Assert.IsInstanceOfType(result.Result, typeof(OkObjectResult));
     }
