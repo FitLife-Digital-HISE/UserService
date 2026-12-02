@@ -6,4 +6,5 @@ public interface IUserRepository
 {
     Task<User?> GetByEmail(string email);
     Task<User> Add(User user);
+    Task<User?> GetById(int id);
 }

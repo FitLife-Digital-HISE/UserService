@@ -16,10 +16,17 @@ public class UserController : ControllerBase
     }
 
     [HttpPost]
-    [Route("createUser")]
     public async Task<ActionResult<User?>> CreateUser(User user)
     {
         User newUser = await _userRepository.Add(user);
         return Ok(newUser);
+    }
+
+    [HttpGet]
+    [Route("{id}")]
+    public async Task<ActionResult<User?>> GetUserById(int id)
+    {
+        User? user = await _userRepository.GetById(id);
+        return Ok(user);
     }
 }
