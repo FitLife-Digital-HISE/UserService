@@ -19,7 +19,7 @@ public class GetById
         _mockRepository = new Mock<IUserRepository>();
         _controller = new UserController(_mockRepository.Object);
     }
-
+    
     [TestMethod]
     public async Task ReturnCorrectUserWithId()
     {
@@ -31,6 +31,7 @@ public class GetById
             "44556677",
             User.Roles.Member
         );
+        
         _mockRepository
             .Setup(r => r.GetById(4))
             .ReturnsAsync(user);
@@ -40,5 +41,22 @@ public class GetById
 
         // Assert
         Assert.IsInstanceOfType(result.Result, typeof(OkObjectResult));
+    }
+    
+    [TestMethod]
+    public async Task UserWithIdNotFound()
+    {
+        // Arrange
+        int userId = 99;
+        
+        _mockRepository
+            .Setup(r => r.GetById(userId))
+            .ReturnsAsync((User?)null);
+
+        // Act
+        var result = await _controller.GetUserById(userId);
+
+        // Assert
+        Assert.IsInstanceOfType(result.Result, typeof(NotFoundObjectResult));
     }
 }

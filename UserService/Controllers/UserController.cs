@@ -27,6 +27,10 @@ public class UserController : ControllerBase
     public async Task<ActionResult<User?>> GetUserById(int id)
     {
         User? user = await _userRepository.GetById(id);
+        if (user == null)
+        {
+            return NotFound(new { message = "User not found" });
+        }
         return Ok(user);
     }
 }
