@@ -53,4 +53,17 @@ public class UserController : ControllerBase
 
         return Ok(updatedUser);
     }
+    
+    [HttpDelete("{id}")]
+    public async Task<ActionResult> DeleteUser(int id)
+    {
+        bool deleted = await _userRepository.Delete(id);
+
+        if (!deleted)
+        {
+            return NotFound(new { message = "User not found" });
+        }
+
+        return Ok();
+    }
 }
