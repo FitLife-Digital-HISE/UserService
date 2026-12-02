@@ -7,7 +7,7 @@ using UserService.Repositories;
 namespace UserServiceTests;
 
 [TestClass]
-public class GetById
+public class GetUsers
 {
     private Mock<IUserRepository> _mockRepository;
     private UserController _controller;
