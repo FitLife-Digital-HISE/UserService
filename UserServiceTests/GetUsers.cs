@@ -12,6 +12,14 @@ public class GetUsers
     private Mock<IUserRepository> _mockRepository;
     private UserController _controller;
 
+    private User user = new User(
+        4,
+        "Maria Sørensen",
+        "maria@mail.dk",
+        "44556677",
+        User.Roles.Member
+    );
+
     // Fælles setup til alle tests
     [TestInitialize]
     public void Setup()
@@ -19,19 +27,12 @@ public class GetUsers
         _mockRepository = new Mock<IUserRepository>();
         _controller = new UserController(_mockRepository.Object);
     }
-    
+
     [TestMethod]
     public async Task ReturnCorrectUserWithId()
     {
         // Arrange
-        var user = new User(
-            4,
-            "Maria Sørensen",
-            "maria@mail.dk",
-            "44556677",
-            User.Roles.Member
-        );
-        
+
         _mockRepository
             .Setup(r => r.GetById(4))
             .ReturnsAsync(user);
@@ -42,13 +43,13 @@ public class GetUsers
         // Assert
         Assert.IsInstanceOfType(result.Result, typeof(OkObjectResult));
     }
-    
+
     [TestMethod]
     public async Task UserWithIdNotFound()
     {
         // Arrange
         int userId = 99;
-        
+
         _mockRepository
             .Setup(r => r.GetById(userId))
             .ReturnsAsync((User?)null);
@@ -58,5 +59,30 @@ public class GetUsers
 
         // Assert
         Assert.IsInstanceOfType(result.Result, typeof(NotFoundObjectResult));
+    }
+
+    [TestMethod]
+    public async Task ReturnAllUsersWithOk()
+    {
+        // Arrange
+        var user2 = new User(
+            5,
+            "Peter Hansen",
+            "peter@mail.dk",
+            "11223344",
+            User.Roles.Coach
+        );
+
+        var users = new List<User> { user, user2 };
+
+        _mockRepository
+            .Setup(r => r.GetAll())
+            .ReturnsAsync(users);
+
+        // Act
+        var result = await _controller.GetAllUsers();
+
+        // Assert
+        Assert.IsInstanceOfType(result.Result, typeof(OkObjectResult));
     }
 }

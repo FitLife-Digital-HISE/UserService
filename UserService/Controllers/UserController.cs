@@ -33,4 +33,11 @@ public class UserController : ControllerBase
         }
         return Ok(user);
     }
+    
+    [HttpGet]
+    public async Task<ActionResult<List<User>>> GetAllUsers()
+    {
+        List<User> users = await _userRepository.GetAll();
+        return Ok(users);
+    }
 }
