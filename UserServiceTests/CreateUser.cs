@@ -13,6 +13,14 @@ public sealed class CreateUser
     private Mock<IUserRepository> _mockRepository;
     private UserController _controller;
 
+    private User user = new User(
+        4,
+        "Maria Sørensen",
+        "maria@mail.dk",
+        "44556677",
+        User.Roles.Member
+    );
+    
     // Fælles setup til alle tests
     [TestInitialize]
     public void Setup()
@@ -25,23 +33,31 @@ public sealed class CreateUser
     public async Task ValidRegistration()
     {
         // Arrange
-        var newUser = new User(
-            4,
-            "Maria Sørensen",
-            "maria@mail.dk",
-            "44556677",
-            User.Roles.Member
-        );
         _mockRepository
-            .Setup(r => r.GetByEmail(newUser.Email))
+            .Setup(r => r.GetByEmail(user.Email))
             .ReturnsAsync((User?)null);
         
         _mockRepository
-            .Setup(r => r.Add(newUser))
-            .ReturnsAsync(newUser);
+            .Setup(r => r.Add(user))
+            .ReturnsAsync(user);
         // Act
-        var result = await _controller.CreateUser(newUser);
+        var result = await _controller.CreateUser(user);
         // Assert
         Assert.IsInstanceOfType(result.Result, typeof(OkObjectResult));
+    }
+    
+    [TestMethod]
+    public async Task CreateUser_ShouldReturnBadRequestWhenEmailAlreadyExists()
+    {
+        // Arrange
+        _mockRepository
+            .Setup(r => r.GetByEmail(user.Email))
+            .ReturnsAsync(user);
+
+        // Act
+        var result = await _controller.CreateUser(user);
+
+        // Assert
+        Assert.IsInstanceOfType(result.Result, typeof(BadRequestObjectResult));
     }
 }

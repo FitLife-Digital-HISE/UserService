@@ -5,7 +5,7 @@ using UserService.Repositories;
 namespace UserService.Controllers;
 
 [ApiController]
-[Route("/")]
+[Route("api/[controller]")]
 public class UserController : ControllerBase
 {
     private IUserRepository _userRepository;
@@ -19,6 +19,10 @@ public class UserController : ControllerBase
     public async Task<ActionResult<User?>> CreateUser(User user)
     {
         User newUser = await _userRepository.Add(user);
+        if (newUser == null)
+        {
+            return BadRequest("Email already exists");
+        }
         return Ok(newUser);
     }
 
@@ -42,8 +46,9 @@ public class UserController : ControllerBase
     }
     
     [HttpPut("{id}")]
-    public async Task<ActionResult<User?>> UpdateUser(User user)
+    public async Task<ActionResult<User?>> UpdateUser(int id, User user)
     {
+        user.Id = id;
         User? updatedUser = await _userRepository.Update(user);
 
         if (updatedUser == null)

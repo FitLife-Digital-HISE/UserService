@@ -38,7 +38,7 @@ public class UpdateUser
             .ReturnsAsync(user);
 
         // Act
-        var result = await _controller.UpdateUser(user);
+        var result = await _controller.UpdateUser(4,user);
 
         // Assert
         Assert.IsInstanceOfType(result.Result, typeof(OkObjectResult));
@@ -53,7 +53,7 @@ public class UpdateUser
             .ReturnsAsync((User?)null);
 
         // Act
-        var result = await _controller.UpdateUser(user);
+        var result = await _controller.UpdateUser(4,user);
 
         // Assert
         Assert.IsInstanceOfType(result.Result, typeof(NotFoundObjectResult));
