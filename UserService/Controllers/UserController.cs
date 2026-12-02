@@ -18,7 +18,7 @@ public class UserController : ControllerBase
     [HttpPost]
     public async Task<ActionResult<User?>> CreateUser(User user)
     {
-        User newUser = await _userRepository.Add(user);
+        User? newUser = await _userRepository.Add(user);
         if (newUser == null)
         {
             return BadRequest("Email already exists");
@@ -27,7 +27,7 @@ public class UserController : ControllerBase
     }
 
     [HttpGet]
-    [Route("{id}")]
+    [Route("{id:int}")]
     public async Task<ActionResult<User?>> GetUserById(int id)
     {
         User? user = await _userRepository.GetById(id);

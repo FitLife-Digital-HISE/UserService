@@ -85,4 +85,24 @@ public class GetUsers
         // Assert
         Assert.IsInstanceOfType(result.Result, typeof(OkObjectResult));
     }
+    
+    [TestMethod]
+    public async Task ReturnEmptyListWithOk()
+    {
+        // Arrange
+        _mockRepository
+            .Setup(r => r.GetAll())
+            .ReturnsAsync(new List<User>());
+
+        // Act
+        var result = await _controller.GetAllUsers();
+
+        // Assert
+        Assert.IsInstanceOfType(result.Result, typeof(OkObjectResult));
+
+        var okResult = (OkObjectResult)result.Result;
+        var returnedUsers = (List<User>)okResult.Value!;
+
+        Assert.AreEqual(0, returnedUsers.Count);
+    }
 }
