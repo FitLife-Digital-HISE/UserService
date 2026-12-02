@@ -8,4 +8,6 @@ public interface IUserRepository
     Task<User> Add(User user);
     Task<User?> GetById(int id);
     Task<List<User>> GetAll();
+    
+    Task<User?> Update(User user);
 }

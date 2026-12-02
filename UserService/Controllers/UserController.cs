@@ -40,4 +40,17 @@ public class UserController : ControllerBase
         List<User> users = await _userRepository.GetAll();
         return Ok(users);
     }
+    
+    [HttpPut("{id}")]
+    public async Task<ActionResult<User?>> UpdateUser(User user)
+    {
+        User? updatedUser = await _userRepository.Update(user);
+
+        if (updatedUser == null)
+        {
+            return NotFound(new { message = "User not found" });
+        }
+
+        return Ok(updatedUser);
+    }
 }

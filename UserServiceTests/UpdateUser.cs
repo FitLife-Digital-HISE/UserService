@@ -27,19 +27,35 @@ public class UpdateUser
         _mockRepository = new Mock<IUserRepository>();
         _controller = new UserController(_mockRepository.Object);
     }
-    
+
     [TestMethod]
-    public async Task UpdateUser_ShouldReturnUpdatedUserWithOk()
+    public async Task ReturnUpdatedUserWithOk()
     {
         // Arrange
 
         _mockRepository
-            .Setup(r => r.Update(4, user))
+            .Setup(r => r.Update(user))
             .ReturnsAsync(user);
 
         // Act
-        var result = await _controller.UpdateUser(4, user);
+        var result = await _controller.UpdateUser(user);
 
         // Assert
         Assert.IsInstanceOfType(result.Result, typeof(OkObjectResult));
+    }
+    
+    [TestMethod]
+    public async Task UserNotFound()
+    {
+        // Arrange
+        _mockRepository
+            .Setup(r => r.Update(user))
+            .ReturnsAsync((User?)null);
+
+        // Act
+        var result = await _controller.UpdateUser(user);
+
+        // Assert
+        Assert.IsInstanceOfType(result.Result, typeof(NotFoundObjectResult));
+    }
 }
