@@ -36,7 +36,7 @@ public sealed class CreateUser
         );
         _mockRepository
             .Setup(r => r.GetByEmail(newUser.Email))
-            .ReturnsAsync((User)null);
+            .ReturnsAsync((User?)null);
         
         _mockRepository
             .Setup(r => r.Add(newUser))
