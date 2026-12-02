@@ -19,6 +19,7 @@ public class UserController : ControllerBase
     [Route("createUser")]
     public async Task<ActionResult<User?>> CreateUser(User user)
     {
-        return null;
+        User newUser = _userRepository.Add(user);
+        return Ok(newUser);
     }
 }
