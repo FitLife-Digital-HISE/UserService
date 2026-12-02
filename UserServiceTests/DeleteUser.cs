@@ -28,7 +28,7 @@ public class DeleteUser
     }
     
     [TestMethod]
-    public async Task DeleteUser_ShouldReturnOkWhenUserIsDeleted()
+    public async Task ReturnOkWhenUserIsDeleted()
     {
         // Arrange
         _mockRepository
@@ -40,5 +40,20 @@ public class DeleteUser
 
         // Assert
         Assert.IsInstanceOfType(result, typeof(OkResult));
+    }
+    
+    [TestMethod]
+    public async Task UserDoesNotExist()
+    {
+        // Arrange
+        _mockRepository
+            .Setup(r => r.Delete(user.Id))
+            .ReturnsAsync(false);
+
+        // Act
+        var result = await _controller.DeleteUser(user.Id);
+
+        // Assert
+        Assert.IsInstanceOfType(result, typeof(NotFoundObjectResult));
     }
 }
