@@ -9,10 +9,15 @@
     <ItemGroup>
         <PackageReference Include="Microsoft.AspNetCore.OpenApi" Version="10.0.15" />
         <PackageReference Include="MongoDB.Driver" Version="3.14.1" />
+        <PackageReference Include="NLog" Version="6.2.2" />
+        <PackageReference Include="NLog.Web.AspNetCore" Version="6.3.0" />
     </ItemGroup>
 
     <ItemGroup>
       <Folder Include="Services\" />
+        <None Include="NLog.config">
+            <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+        </None>
     </ItemGroup>
 
 </Project>
