@@ -96,10 +96,13 @@ public class UserController : ControllerBase
     [HttpDelete("{id}")]
     public async Task<ActionResult> DeleteUser(int id)
     {
+        _logger.LogInformation("Deleting user with ID {UserId}", id);
+
         var existingUser = await _userRepository.GetById(id);
 
         if (existingUser == null)
         {
+            _logger.LogWarning("User with ID {UserId} was not found for deletion", id);
             return NotFound();
         }
 
@@ -107,9 +110,12 @@ public class UserController : ControllerBase
 
         if (!deleted)
         {
+            _logger.LogError("Failed to delete user with ID {UserId}", id);
             return StatusCode(500);
         }
-        
+
+        _logger.LogInformation("User with ID {UserId} was deleted", id);
+
         return NoContent();
     }
 }
