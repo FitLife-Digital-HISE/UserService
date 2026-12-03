@@ -2,6 +2,7 @@ using UserService.Repositories;
 using System.Text.Json.Serialization;
 using NLog;
 using NLog.Web;
+using Scalar.AspNetCore;
 
 var logger = NLog.LogManager.Setup()
     .LoadConfigurationFromAppSettings()
@@ -27,6 +28,7 @@ try
     builder.Services.AddScoped<IUserRepository, UserRepository>();
 
     builder.Logging.ClearProviders();
+    builder.Logging.AddConsole();
     builder.Host.UseNLog();
 
     var app = builder.Build();
@@ -34,7 +36,10 @@ try
     // Configure the HTTP request pipeline.
     if (app.Environment.IsDevelopment())
     {
+        // 1. Lav OpenAPI endepunkt (defaults to /openapi/v1.json)
         app.MapOpenApi();
+// 2. Start Scalar webUI (default: /scalar/v1)
+        app.MapScalarApiReference();
     }
 
     app.UseHttpsRedirection();
