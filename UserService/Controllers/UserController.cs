@@ -28,11 +28,18 @@ public class UserController : ControllerBase
     [HttpPost]
     public async Task<ActionResult<User?>> CreateUser(User user)
     {
+        _logger.LogInformation("Creating user with email {Email}", user.Email);
+
         User? newUser = await _userRepository.Add(user);
+
         if (newUser == null)
         {
+            _logger.LogWarning("User with email {Email} already exists", user.Email);
             return BadRequest("Email already exists");
         }
+
+        _logger.LogInformation("User with ID {UserId} was created", newUser.Id);
+
         return Ok(newUser);
     }
 
