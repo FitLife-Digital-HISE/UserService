@@ -65,7 +65,12 @@ public class UserController : ControllerBase
     [HttpGet]
     public async Task<ActionResult<List<User>>> GetAllUsers()
     {
+        _logger.LogInformation("Getting all users");
+
         List<User> users = await _userRepository.GetAll();
+
+        _logger.LogInformation("Retrieved {Count} users", users.Count);
+
         return Ok(users);
     }
     
