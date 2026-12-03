@@ -47,11 +47,18 @@ public class UserController : ControllerBase
     [Route("{id:int}")]
     public async Task<ActionResult<User?>> GetUserById(int id)
     {
+        _logger.LogInformation("Getting user with ID {UserId}", id);
+
         User? user = await _userRepository.GetById(id);
+
         if (user == null)
         {
+            _logger.LogWarning("User with ID {UserId} was not found", id);
             return NotFound(new { message = "User not found" });
         }
+
+        _logger.LogInformation("User with ID {UserId} was found", id);
+
         return Ok(user);
     }
     
