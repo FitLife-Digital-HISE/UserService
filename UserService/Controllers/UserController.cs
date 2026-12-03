@@ -2,6 +2,7 @@ using Microsoft.AspNetCore.Mvc;
 using UserService.Models;
 using UserService.Repositories;
 using Microsoft.Extensions.Logging;
+using System.Diagnostics;
 
 namespace UserService.Controllers;
 
@@ -23,6 +24,42 @@ public class UserController : ControllerBase
         var ips = System.Net.Dns.GetHostAddresses(hostName);
         var _ipaddr = ips.First().MapToIPv4().ToString();
         _logger.LogInformation(1, $"UserService responding from {_ipaddr}");
+    }
+    
+    [HttpGet("version")]
+    public async Task<Dictionary<string, string>> GetVersion()
+    {
+        var properties = new Dictionary<string, string>();
+
+        properties.Add("service", "User Service");
+
+        var version = FileVersionInfo.GetVersionInfo(
+            typeof(Program).Assembly.Location
+        ).ProductVersion;
+
+        properties.Add("version", version ?? "Unknown");
+
+        try
+        {
+            var hostName = System.Net.Dns.GetHostName();
+
+            var ips = await System.Net.Dns.GetHostAddressesAsync(hostName);
+
+            var ipAddress = ips.First().MapToIPv4().ToString();
+
+            properties.Add("hosted-at-address", ipAddress);
+        }
+        catch (Exception ex)
+        {
+            _logger.LogError(ex, "Could not resolve IP-address");
+
+            properties.Add(
+                "hosted-at-address",
+                "Could not resolve IP-address"
+            );
+        }
+
+        return properties;
     }
 
     [HttpPost]
