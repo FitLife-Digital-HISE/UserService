@@ -77,13 +77,18 @@ public class UserController : ControllerBase
     [HttpPut("{id}")]
     public async Task<ActionResult<User?>> UpdateUser(int id, User user)
     {
+        _logger.LogInformation("Updating user with ID {UserId}", id);
+
         user.Id = id;
         User? updatedUser = await _userRepository.Update(user);
 
         if (updatedUser == null)
         {
+            _logger.LogWarning("User with ID {UserId} was not found for update", id);
             return NotFound(new { message = "User not found" });
         }
+
+        _logger.LogInformation("User with ID {UserId} was updated", id);
 
         return Ok(updatedUser);
     }
