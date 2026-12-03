@@ -1,6 +1,7 @@
 using Microsoft.AspNetCore.Mvc;
 using UserService.Models;
 using UserService.Repositories;
+using Microsoft.Extensions.Logging;
 
 namespace UserService.Controllers;
 
@@ -9,10 +10,19 @@ namespace UserService.Controllers;
 public class UserController : ControllerBase
 {
     private IUserRepository _userRepository;
+    private readonly ILogger<UserController> _logger;
 
-    public UserController(IUserRepository userRepository)
+    public UserController(
+        ILogger<UserController> logger,
+        IUserRepository userRepository)
     {
+        _logger = logger;
         _userRepository = userRepository;
+
+        var hostName = System.Net.Dns.GetHostName();
+        var ips = System.Net.Dns.GetHostAddresses(hostName);
+        var _ipaddr = ips.First().MapToIPv4().ToString();
+        _logger.LogInformation(1, $"UserService responding from {_ipaddr}");
     }
 
     [HttpPost]
@@ -62,13 +72,20 @@ public class UserController : ControllerBase
     [HttpDelete("{id}")]
     public async Task<ActionResult> DeleteUser(int id)
     {
+        var existingUser = await _userRepository.GetById(id);
+
+        if (existingUser == null)
+        {
+            return NotFound();
+        }
+
         bool deleted = await _userRepository.Delete(id);
 
         if (!deleted)
         {
-            return NotFound(new { message = "User not found" });
+            return StatusCode(500);
         }
-
-        return Ok();
+        
+        return NoContent();
     }
 }

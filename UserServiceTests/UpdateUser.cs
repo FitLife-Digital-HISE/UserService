@@ -1,4 +1,5 @@
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.Extensions.Logging;
 using Moq;
 using UserService.Controllers;
 using UserService.Models;
@@ -10,6 +11,7 @@ namespace UserServiceTests;
 public class UpdateUser
 {
     private Mock<IUserRepository> _mockRepository;
+    private Mock<ILogger<UserController>> _mockLogger;
     private UserController _controller;
 
     private User user = new User(
@@ -25,7 +27,12 @@ public class UpdateUser
     public void Setup()
     {
         _mockRepository = new Mock<IUserRepository>();
-        _controller = new UserController(_mockRepository.Object);
+        _mockLogger = new Mock<ILogger<UserController>>();
+
+        _controller = new UserController(
+            _mockLogger.Object,
+            _mockRepository.Object
+        );
     }
 
     [TestMethod]

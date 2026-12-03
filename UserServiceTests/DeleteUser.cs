@@ -1,4 +1,5 @@
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.Extensions.Logging;
 using Moq;
 using UserService.Controllers;
 using UserService.Models;
@@ -9,6 +10,7 @@ namespace UserServiceTests;
 public class DeleteUser
 {
     private Mock<IUserRepository> _mockRepository;
+    private Mock<ILogger<UserController>> _mockLogger;
     private UserController _controller;
 
     private User user = new User(
@@ -24,13 +26,22 @@ public class DeleteUser
     public void Setup()
     {
         _mockRepository = new Mock<IUserRepository>();
-        _controller = new UserController(_mockRepository.Object);
+        _mockLogger = new Mock<ILogger<UserController>>();
+
+        _controller = new UserController(
+            _mockLogger.Object,
+            _mockRepository.Object
+        );
     }
     
     [TestMethod]
-    public async Task ReturnOkWhenUserIsDeleted()
+    public async Task ReturnNoContentWhenUserIsDeleted()
     {
         // Arrange
+        _mockRepository
+            .Setup(r => r.GetById(user.Id))
+            .ReturnsAsync(user);
+        
         _mockRepository
             .Setup(r => r.Delete(user.Id))
             .ReturnsAsync(true);
@@ -39,7 +50,7 @@ public class DeleteUser
         var result = await _controller.DeleteUser(user.Id);
 
         // Assert
-        Assert.IsInstanceOfType(result, typeof(OkResult));
+        Assert.IsInstanceOfType(result, typeof(NoContentResult));
     }
     
     [TestMethod]
