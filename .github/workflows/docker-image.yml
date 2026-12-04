@@ -49,7 +49,7 @@ jobs:
 
       - name: Build the Docker image
         run: |
-          docker build . -f UserService/Dockerfile \
+          docker build . \
           -t ${DOCKER_USER}/${IMAGE_NAME}:${IMAGE_VERSION}
 
       - name: Tag Docker image as latest
