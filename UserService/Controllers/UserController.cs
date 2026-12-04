@@ -62,20 +62,7 @@ public class UserController : ControllerBase
 
         return properties;
     }
-
-    [HttpGet("version")]
-    public IActionResult GetVersion()
-    {
-        var version = FileVersionInfo
-            .GetVersionInfo(typeof(Program).Assembly.Location)
-            .ProductVersion;
-
-        return Ok(new
-        {
-            Service = "UserService",
-            Version = version
-        });
-    }
+    
     
     [HttpPost]
     public async Task<ActionResult<User?>> Create(User user)
