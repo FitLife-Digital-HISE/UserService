@@ -36,5 +36,13 @@ jobs:
           docker build . -f UserService/Dockerfile \
             -t ${DOCKER_USER}/${IMAGE_NAME}:${IMAGE_VERSION}
 
+      - name: Tag Docker image as latest
+        run: |
+          docker tag \
+            ${DOCKER_USER}/${IMAGE_NAME}:${IMAGE_VERSION} \
+            ${DOCKER_USER}/${IMAGE_NAME}:latest
+      
       - name: Push Docker image to Docker Hub
-        run: docker push ${DOCKER_USER}/${IMAGE_NAME}:${IMAGE_VERSION}
+        run: |
+          docker push ${DOCKER_USER}/${IMAGE_NAME}:${IMAGE_VERSION}
+          docker push ${DOCKER_USER}/${IMAGE_NAME}:latest
