@@ -58,13 +58,13 @@ public class DeleteUser
     {
         // Arrange
         _mockRepository
-            .Setup(r => r.Delete(user.Id))
-            .ReturnsAsync(false);
+            .Setup(r => r.GetById(user.Id))
+            .ReturnsAsync((User?)null);
 
         // Act
         var result = await _controller.Delete(user.Id);
 
         // Assert
-        Assert.IsInstanceOfType(result, typeof(NotFoundObjectResult));
+        Assert.IsInstanceOfType(result, typeof(NotFoundResult));
     }
 }
