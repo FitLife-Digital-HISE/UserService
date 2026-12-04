@@ -63,11 +63,11 @@ public class UserController : ControllerBase
     }
 
     [HttpPost]
-    public async Task<ActionResult<User?>> CreateUser(User user)
+    public async Task<ActionResult<User?>> Create(User user)
     {
         _logger.LogInformation("Creating user with email {Email}", user.Email);
 
-        User? newUser = await _userRepository.Add(user);
+        User? newUser = await _userRepository.Create(user);
 
         if (newUser == null)
         {
@@ -82,7 +82,7 @@ public class UserController : ControllerBase
 
     [HttpGet]
     [Route("{id:int}")]
-    public async Task<ActionResult<User?>> GetUserById(int id)
+    public async Task<ActionResult<User?>> GetById(int id)
     {
         _logger.LogInformation("Getting user with ID {UserId}", id);
 
@@ -100,7 +100,7 @@ public class UserController : ControllerBase
     }
     
     [HttpGet]
-    public async Task<ActionResult<List<User>>> GetAllUsers()
+    public async Task<ActionResult<List<User>>> GetAll()
     {
         _logger.LogInformation("Getting all users");
 
@@ -111,8 +111,8 @@ public class UserController : ControllerBase
         return Ok(users);
     }
     
-    [HttpPut("{id}")]
-    public async Task<ActionResult<User?>> UpdateUser(int id, User user)
+    [HttpPut("{id:int}")]
+    public async Task<ActionResult<User?>> Update(int id, User user)
     {
         _logger.LogInformation("Updating user with ID {UserId}", id);
 
@@ -130,8 +130,8 @@ public class UserController : ControllerBase
         return Ok(updatedUser);
     }
     
-    [HttpDelete("{id}")]
-    public async Task<ActionResult> DeleteUser(int id)
+    [HttpDelete("{id:int}")]
+    public async Task<ActionResult> Delete(int id)
     {
         _logger.LogInformation("Deleting user with ID {UserId}", id);
 

@@ -45,10 +45,10 @@ public sealed class CreateUser
             .ReturnsAsync((User?)null);
         
         _mockRepository
-            .Setup(r => r.Add(user))
+            .Setup(r => r.Create(user))
             .ReturnsAsync(user);
         // Act
-        var result = await _controller.CreateUser(user);
+        var result = await _controller.Create(user);
         // Assert
         Assert.IsInstanceOfType(result.Result, typeof(OkObjectResult));
     }
@@ -62,7 +62,7 @@ public sealed class CreateUser
             .ReturnsAsync(user);
 
         // Act
-        var result = await _controller.CreateUser(user);
+        var result = await _controller.Create(user);
 
         // Assert
         Assert.IsInstanceOfType(result.Result, typeof(BadRequestObjectResult));

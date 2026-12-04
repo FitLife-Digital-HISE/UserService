@@ -47,7 +47,7 @@ public class DeleteUser
             .ReturnsAsync(true);
 
         // Act
-        var result = await _controller.DeleteUser(user.Id);
+        var result = await _controller.Delete(user.Id);
 
         // Assert
         Assert.IsInstanceOfType(result, typeof(NoContentResult));
@@ -62,7 +62,7 @@ public class DeleteUser
             .ReturnsAsync(false);
 
         // Act
-        var result = await _controller.DeleteUser(user.Id);
+        var result = await _controller.Delete(user.Id);
 
         // Assert
         Assert.IsInstanceOfType(result, typeof(NotFoundObjectResult));

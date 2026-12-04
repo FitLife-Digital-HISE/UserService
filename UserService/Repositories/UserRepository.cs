@@ -45,10 +45,8 @@ public class UserRepository : IUserRepository
             .FirstOrDefaultAsync();
     }
 
-    public async Task<User?> Add(User user)
+    public async Task<User?> Create(User user)
     {
-        try
-        {
             User? existingUser = await GetByEmail(user.Email);
 
             if (existingUser != null)
@@ -59,12 +57,6 @@ public class UserRepository : IUserRepository
             await _users.InsertOneAsync(user);
 
             return user;
-        }
-        catch (MongoException ex)
-        {
-            _logger.LogError(ex, "MongoDB error while inserting user");
-            throw;
-        }
     }
 
     public async Task<User?> Update(User user)

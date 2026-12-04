@@ -5,7 +5,7 @@ namespace UserService.Repositories;
 public interface IUserRepository
 {
     
-    Task<User?> Add(User user);
+    Task<User?> Create(User user);
     Task<User?> GetById(int id);
     Task<User?> GetByEmail(string email);
     Task<List<User>> GetAll();

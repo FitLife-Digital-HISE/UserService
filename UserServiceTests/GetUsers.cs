@@ -45,7 +45,7 @@ public class GetUsers
             .ReturnsAsync(user);
 
         // Act
-        var result = await _controller.GetUserById(4);
+        var result = await _controller.GetById(4);
 
         // Assert
         Assert.IsInstanceOfType(result.Result, typeof(OkObjectResult));
@@ -62,7 +62,7 @@ public class GetUsers
             .ReturnsAsync((User?)null);
 
         // Act
-        var result = await _controller.GetUserById(userId);
+        var result = await _controller.GetById(userId);
 
         // Assert
         Assert.IsInstanceOfType(result.Result, typeof(NotFoundObjectResult));
@@ -87,7 +87,7 @@ public class GetUsers
             .ReturnsAsync(users);
 
         // Act
-        var result = await _controller.GetAllUsers();
+        var result = await _controller.GetAll();
 
         // Assert
         Assert.IsInstanceOfType(result.Result, typeof(OkObjectResult));
@@ -102,7 +102,7 @@ public class GetUsers
             .ReturnsAsync(new List<User>());
 
         // Act
-        var result = await _controller.GetAllUsers();
+        var result = await _controller.GetAll();
 
         // Assert
         Assert.IsInstanceOfType(result.Result, typeof(OkObjectResult));
