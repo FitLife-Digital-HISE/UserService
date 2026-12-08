@@ -4,6 +4,7 @@ using UserService.Models;
 using UserService.Repositories;
 using Microsoft.Extensions.Logging;
 using System.Diagnostics;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 
 namespace UserService.Controllers;
@@ -65,6 +66,7 @@ public class UserController : ControllerBase
     }
     
     [HttpPost]
+    [Authorize]
     public async Task<ActionResult<User?>> Create(User user)
     {
         _logger.LogInformation("Creating user with email {Email}", user.Email);
@@ -86,6 +88,7 @@ public class UserController : ControllerBase
     }
     
     [HttpGet("{email}")]
+    [AllowAnonymous]
     public async Task<ActionResult<User?>> GetByEmail(string email)
     {
         _logger.LogInformation("Getting user with Email {Email}", email);
@@ -103,8 +106,8 @@ public class UserController : ControllerBase
         return Ok(user);
     }
 
-    [HttpGet]
-    [Route("{id:int}")]
+    [HttpGet("{id:int}")]
+    [Authorize]
     public async Task<ActionResult<User?>> GetById(int id)
     {
         _logger.LogInformation("Getting user with ID {UserId}", id);
@@ -121,25 +124,9 @@ public class UserController : ControllerBase
 
         return Ok(user);
     }
-    [HttpGet("{email}")]
-    public async Task<ActionResult<User?>> GetByUsername(string email)
-    {
-        _logger.LogInformation("Getting user with email {Email}", email);
-
-        User? user = await _userRepository.GetByEmail(email);
-
-        if (user == null)
-        {
-            _logger.LogWarning("User with email {Email} was not found", email);
-            return NotFound(new { message = "User not found" });
-        }
-
-        _logger.LogInformation("User with email {Email} was found", email);
-
-        return Ok(user);
-    }
     
     [HttpGet]
+    [Authorize]
     public async Task<ActionResult<List<User>>> GetAll()
     {
         _logger.LogInformation("Getting all users");
@@ -152,6 +139,7 @@ public class UserController : ControllerBase
     }
     
     [HttpPut("{id:int}")]
+    [Authorize]
     public async Task<ActionResult<User?>> Update(int id, User user)
     {
         _logger.LogInformation("Updating user with ID {UserId}", id);
@@ -171,6 +159,7 @@ public class UserController : ControllerBase
     }
     
     [HttpDelete("{id:int}")]
+    [Authorize]
     public async Task<ActionResult> Delete(int id)
     {
         _logger.LogInformation("Deleting user with ID {UserId}", id);

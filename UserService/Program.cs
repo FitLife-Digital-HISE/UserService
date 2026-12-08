@@ -1,5 +1,8 @@
+using System.Text;
 using UserService.Repositories;
 using System.Text.Json.Serialization;
+using Microsoft.AspNetCore.Authentication.JwtBearer;
+using Microsoft.IdentityModel.Tokens;
 using NLog;
 using NLog.Web;
 using Scalar.AspNetCore;
@@ -8,12 +11,32 @@ var logger = NLog.LogManager.Setup()
     .LoadConfigurationFromAppSettings()
     .GetCurrentClassLogger();
 
-logger.Debug("start min service");
+logger.Info("start UserService");
 
 try
 {
     var builder = WebApplication.CreateBuilder(args);
 
+    string mySecret = builder.Configuration["Secret"] ?? "none";
+    string myIssuer = builder.Configuration["Issuer"] ?? "none";
+    builder.Services
+            
+        .AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
+        .AddJwtBearer(options =>
+        {
+            options.TokenValidationParameters = new TokenValidationParameters()
+            {
+                ValidateIssuer = true,
+                ValidateAudience = true,
+                ValidateLifetime = true,
+                ValidateIssuerSigningKey = true,
+                ValidIssuer = myIssuer,
+                ValidAudience = "http://localhost",
+                IssuerSigningKey =
+                    new SymmetricSecurityKey(Encoding.UTF8.GetBytes(mySecret))
+            };
+        });
+    
     // Add services to the container.
     builder.Services.AddControllers()
         .AddJsonOptions(options =>
@@ -44,6 +67,9 @@ try
 
     app.UseHttpsRedirection();
 
+    app.UseAuthentication();
+    app.UseAuthorization();
+    
     app.MapControllers();
 
     app.Run();
