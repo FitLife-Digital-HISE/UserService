@@ -16,9 +16,10 @@ public class GetUsers
 
     private User user = new User(
         4,
-        "Maria Sørensen",
+        "Maria Jensen",
         "maria@mail.dk",
-        "44556677",
+        "87654321",
+        "hashedPassword2",
         User.Roles.Member
     );
 
@@ -74,10 +75,11 @@ public class GetUsers
         // Arrange
         var user2 = new User(
             5,
-            "Peter Hansen",
-            "peter@mail.dk",
+            "Anders Nielsen",
+            "anders@mail.dk",
             "11223344",
-            User.Roles.Coach
+            "hashedPassword3",
+            User.Roles.Member
         );
 
         var users = new List<User> { user, user2 };

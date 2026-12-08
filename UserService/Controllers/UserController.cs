@@ -4,6 +4,7 @@ using UserService.Models;
 using UserService.Repositories;
 using Microsoft.Extensions.Logging;
 using System.Diagnostics;
+using Microsoft.AspNetCore.Identity;
 
 namespace UserService.Controllers;
 
@@ -63,11 +64,13 @@ public class UserController : ControllerBase
         return properties;
     }
     
-    
     [HttpPost]
     public async Task<ActionResult<User?>> Create(User user)
     {
         _logger.LogInformation("Creating user with email {Email}", user.Email);
+
+        var hasher = new PasswordHasher<User>();
+        user.PasswordHash = hasher.HashPassword(user, user.PasswordHash);
 
         User? newUser = await _userRepository.Create(user);
 
@@ -80,6 +83,24 @@ public class UserController : ControllerBase
         _logger.LogInformation("User with ID {UserId} was created", newUser.Id);
 
         return Ok(newUser);
+    }
+    
+    [HttpGet("{email}")]
+    public async Task<ActionResult<User?>> GetByEmail(string email)
+    {
+        _logger.LogInformation("Getting user with Email {Email}", email);
+
+        User? user = await _userRepository.GetByEmail(email);
+
+        if (user == null)
+        {
+            _logger.LogWarning("User with Email {Email} was not found", email);
+            return NotFound(new { message = "User not found" });
+        }
+
+        _logger.LogInformation("User with Email {Email} was found", email);
+
+        return Ok(user);
     }
 
     [HttpGet]
