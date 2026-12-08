@@ -3,10 +3,9 @@ using Microsoft.AspNetCore.Mvc;
 using UserService.Models;
 using UserService.Repositories;
 using Microsoft.Extensions.Logging;
-using System.Diagnostics;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
-
+using UserService.Messaging;
 namespace UserService.Controllers;
 
 [ApiController]
@@ -15,13 +14,16 @@ public class UserController : ControllerBase
 {
     private IUserRepository _userRepository;
     private readonly ILogger<UserController> _logger;
+    private readonly IRabbitMqPublisher _publisher;
 
     public UserController(
         ILogger<UserController> logger,
-        IUserRepository userRepository)
+        IUserRepository userRepository,
+        IRabbitMqPublisher publisher)
     {
         _logger = logger;
         _userRepository = userRepository;
+        _publisher = publisher;
 
         var hostName = System.Net.Dns.GetHostName();
         var ips = System.Net.Dns.GetHostAddresses(hostName);
@@ -182,6 +184,12 @@ public class UserController : ControllerBase
 
         _logger.LogInformation("User with ID {UserId} was deleted", id);
 
+        // Publish user deleted event
+        await _publisher.PublishAsync("user/delete", new
+        {
+            UserId = id
+        });
+        
         return NoContent();
     }
 }

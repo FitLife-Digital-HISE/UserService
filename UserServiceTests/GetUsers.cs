@@ -4,6 +4,7 @@ using Microsoft.Extensions.Logging;
 using UserService.Controllers;
 using UserService.Models;
 using UserService.Repositories;
+using UserService.Messaging;
 
 namespace UserServiceTests;
 
@@ -13,6 +14,7 @@ public class GetUsers
     private Mock<IUserRepository> _mockRepository;
     private Mock<ILogger<UserController>> _mockLogger;
     private UserController _controller;
+    private Mock<IRabbitMqPublisher> _mockPublisher;
 
     private User user = new User(
         4,
@@ -29,10 +31,12 @@ public class GetUsers
     {
         _mockRepository = new Mock<IUserRepository>();
         _mockLogger = new Mock<ILogger<UserController>>();
+        _mockPublisher = new Mock<IRabbitMqPublisher>();
 
         _controller = new UserController(
             _mockLogger.Object,
-            _mockRepository.Object
+            _mockRepository.Object,
+            _mockPublisher.Object
         );
     }
 
