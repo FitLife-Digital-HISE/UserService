@@ -100,6 +100,23 @@ public class UserController : ControllerBase
 
         return Ok(user);
     }
+    [HttpGet("{email}")]
+    public async Task<ActionResult<User?>> GetByUsername(string email)
+    {
+        _logger.LogInformation("Getting user with email {Email}", email);
+
+        User? user = await _userRepository.GetByEmail(email);
+
+        if (user == null)
+        {
+            _logger.LogWarning("User with email {Email} was not found", email);
+            return NotFound(new { message = "User not found" });
+        }
+
+        _logger.LogInformation("User with email {Email} was found", email);
+
+        return Ok(user);
+    }
     
     [HttpGet]
     public async Task<ActionResult<List<User>>> GetAll()
