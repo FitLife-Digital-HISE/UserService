@@ -3,6 +3,7 @@ using System.Text.Json.Serialization;
 using NLog;
 using NLog.Web;
 using Scalar.AspNetCore;
+using UserService.Messaging;
 
 var logger = NLog.LogManager.Setup()
     .LoadConfigurationFromAppSettings()
@@ -26,6 +27,10 @@ try
     builder.Services.AddOpenApi();
 
     builder.Services.AddScoped<IUserRepository, UserRepository>();
+    
+    // Register RabbitMQ
+    builder.Services.AddSingleton<RabbitMqConnection>();
+    builder.Services.AddScoped<IRabbitMqPublisher, RabbitMqPublisher>();
 
     builder.Logging.ClearProviders();
     builder.Logging.AddConsole();
