@@ -81,7 +81,7 @@ public class UserController : ControllerBase
 
         if (newUser == null)
         {
-            _logger.LogWarning("User with email {Email} already exists", user.Email);
+            _logger.LogError("User with email {Email} already exists", user.Email);
             return BadRequest("Email already exists");
         }
 
@@ -100,7 +100,7 @@ public class UserController : ControllerBase
 
         if (user == null)
         {
-            _logger.LogWarning("User with Email {Email} was not found", email);
+            _logger.LogError("User with Email {Email} was not found", email);
             return NotFound(new { message = "User not found" });
         }
 
@@ -119,7 +119,7 @@ public class UserController : ControllerBase
 
         if (user == null)
         {
-            _logger.LogWarning("User with ID {UserId} was not found", id);
+            _logger.LogError("User with ID {UserId} was not found", id);
             return NotFound(new { message = "User not found" });
         }
 
@@ -171,7 +171,7 @@ public class UserController : ControllerBase
 
         if (existingUser == null)
         {
-            _logger.LogWarning("User with ID {UserId} was not found for deletion", id);
+            _logger.LogError("User with ID {UserId} was not found for deletion", id);
             return NotFound();
         }
 
@@ -184,8 +184,7 @@ public class UserController : ControllerBase
         }
 
         _logger.LogInformation("User with ID {UserId} was deleted", id);
-
-        // Publish user deleted event
+        
         await _publisher.PublishAsync("user/delete", new
         {
             UserId = id
