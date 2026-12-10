@@ -33,20 +33,18 @@ public class UserRepository : IUserRepository
 
     public async Task<User?> GetById(int id)
     {
-        return await _users
-            .Find(user => user.Id == id)
-            .FirstOrDefaultAsync();
+        return await _users.Find(user => user.Id == id).FirstOrDefaultAsync();
     }
 
     public async Task<User?> GetByEmail(string email)
     {
-        return await _users
-            .Find(user => user.Email == email)
-            .FirstOrDefaultAsync();
+        return await _users.Find(user => user.Email == email).FirstOrDefaultAsync();
     }
 
+    private static int _nextid = 1;
     public async Task<User?> Create(User user)
     {
+        user.Id = _nextid++;
             User? existingUser = await GetByEmail(user.Email);
 
             if (existingUser != null)
