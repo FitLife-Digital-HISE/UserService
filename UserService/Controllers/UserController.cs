@@ -32,6 +32,7 @@ public class UserController : ControllerBase
     }
     
     [HttpGet("version")]
+    [AllowAnonymous]
     public async Task<Dictionary<string, string>> GetVersion()
     {
         var properties = new Dictionary<string, string>();
@@ -68,7 +69,7 @@ public class UserController : ControllerBase
     }
     
     [HttpPost]
-    [Authorize]
+    [AllowAnonymous]
     public async Task<ActionResult<User?>> Create(User user)
     {
         _logger.LogInformation("Creating user with email {Email}", user.Email);
