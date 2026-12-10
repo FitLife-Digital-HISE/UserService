@@ -59,17 +59,20 @@ public class UserRepository : IUserRepository
 
     public async Task<User?> Update(User user)
     {
-        var result = await _users.ReplaceOneAsync( 
-            existingUser => existingUser.Id == user.Id,
-            user
-        );
+        var existingUser = await _users.Find(u => u.Id == user.Id).FirstOrDefaultAsync();
 
-        if (result.MatchedCount == 0)
+        if (existingUser == null)
         {
             return null;
         }
 
-        return user;
+        existingUser.Name = user.Name;
+        existingUser.Email = user.Email;
+        existingUser.Telephone = user.Telephone;
+        existingUser.Role = user.Role;
+
+        await _users.ReplaceOneAsync(u => u.Id == existingUser.Id, existingUser);
+        return existingUser;
     }
 
     public async Task<bool> Delete(int id)
