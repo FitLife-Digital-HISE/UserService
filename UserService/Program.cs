@@ -21,7 +21,6 @@ try
     string mySecret = builder.Configuration["Secret"] ?? "none";
     string myIssuer = builder.Configuration["Issuer"] ?? "none";
     builder.Services
-            
         .AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
         .AddJwtBearer(options =>
         {
@@ -64,9 +63,7 @@ try
     // Configure the HTTP request pipeline.
     if (app.Environment.IsDevelopment())
     {
-        // 1. Lav OpenAPI endepunkt (defaults to /openapi/v1.json)
         app.MapOpenApi();
-// 2. Start Scalar webUI (default: /scalar/v1)
         app.MapScalarApiReference();
     }
 
