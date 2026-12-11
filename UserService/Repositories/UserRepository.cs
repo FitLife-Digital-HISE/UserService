@@ -57,27 +57,29 @@ public class UserRepository : IUserRepository
             return user;
     }
 
-    public async Task<User?> Update(User user)
+    public async Task<UserDTO?> Update(UserDTO userDto)
     {
-        var existingUser = await _users.Find(u => u.Id == user.Id).FirstOrDefaultAsync();
+        User? existingUser = await _users.Find(u => u.Id == userDto.Id).FirstOrDefaultAsync();
 
         if (existingUser == null)
         {
             return null;
         }
 
-        existingUser.Name = user.Name;
-        existingUser.Email = user.Email;
-        existingUser.Telephone = user.Telephone;
-        existingUser.Role = user.Role;
+        existingUser.Name = userDto.Name;
+        existingUser.Email = userDto.Email;
+        existingUser.Telephone = userDto.Telephone;
+        existingUser.Role = userDto.Role;
 
         await _users.ReplaceOneAsync(u => u.Id == existingUser.Id, existingUser);
-        return existingUser;
+
+        return new UserDTO(existingUser.Id, existingUser.Name, existingUser.Email,
+            existingUser.Telephone, existingUser.Role);
     }
 
     public async Task<bool> Delete(int id)
     {
-        var result = await _users.DeleteOneAsync( user => user.Id == id );
+        DeleteResult? result = await _users.DeleteOneAsync( user => user.Id == id );
 
         return result.DeletedCount == 1;
     }

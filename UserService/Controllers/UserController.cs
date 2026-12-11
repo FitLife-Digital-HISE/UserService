@@ -143,12 +143,12 @@ public class UserController : ControllerBase
     
     [HttpPut("{id:int}")]
     [Authorize]
-    public async Task<ActionResult<User?>> Update(int id, User user)
+    public async Task<ActionResult<UserDTO?>> Update(int id, UserDTO userDto)
     {
         _logger.LogInformation("Updating user with ID {UserId}", id);
 
-        user.Id = id;
-        User? updatedUser = await _userRepository.Update(user);
+        userDto.Id = id;
+        UserDTO? updatedUser = await _userRepository.Update(userDto);
 
         if (updatedUser == null)
         {

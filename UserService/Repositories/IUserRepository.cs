@@ -9,6 +9,6 @@ public interface IUserRepository
     Task<User?> GetById(int id);
     Task<User?> GetByEmail(string email);
     Task<List<User>> GetAll();
-    Task<User?> Update(User user);
+    Task<UserDTO?> Update(UserDTO userDto);
     Task<bool> Delete(int id);
 }

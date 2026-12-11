@@ -16,7 +16,8 @@ public class User
     public enum Roles
     {
         Coach,
-        Member
+        Member,
+        Admin
     }
     public User(int id, string name, string email, string telephone, string passwordHash, Roles role)
     {

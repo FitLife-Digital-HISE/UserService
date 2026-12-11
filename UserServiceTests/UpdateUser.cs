@@ -16,12 +16,11 @@ public class UpdateUser
     private UserController _controller;
     private Mock<IRabbitMqPublisher> _mockPublisher;
 
-    private User user = new User(
+    private UserDTO userDto = new UserDTO(
         4,
         "Maria Jensen",
         "maria@mail.dk",
         "87654321",
-        "hashedPassword2",
         User.Roles.Member
     );
 
@@ -46,11 +45,11 @@ public class UpdateUser
         // Arrange
 
         _mockRepository
-            .Setup(r => r.Update(user))
-            .ReturnsAsync(user);
+            .Setup(r => r.Update(userDto))
+            .ReturnsAsync(userDto);
 
         // Act
-        var result = await _controller.Update(4,user);
+        var result = await _controller.Update(4,userDto);
 
         // Assert
         Assert.IsInstanceOfType(result.Result, typeof(OkObjectResult));
@@ -61,11 +60,11 @@ public class UpdateUser
     {
         // Arrange
         _mockRepository
-            .Setup(r => r.Update(user))
-            .ReturnsAsync((User?)null);
+            .Setup(r => r.Update(userDto))
+            .ReturnsAsync((UserDTO?)null);
 
         // Act
-        var result = await _controller.Update(4,user);
+        var result = await _controller.Update(4,userDto);
 
         // Assert
         Assert.IsInstanceOfType(result.Result, typeof(NotFoundObjectResult));
