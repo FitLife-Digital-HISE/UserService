@@ -15,10 +15,7 @@ public class UserRepository : IUserRepository
         var connectionString = configuration["MongoDb:ConnectionString"];
         var databaseName = configuration["MongoDb:DatabaseName"];
 
-        _logger.LogInformation(
-            "Connecting to database {DatabaseName}",
-            databaseName
-        );
+        _logger.LogInformation("Connecting to database {DatabaseName}", databaseName);
 
         var client = new MongoClient(connectionString);
         var database = client.GetDatabase(databaseName);

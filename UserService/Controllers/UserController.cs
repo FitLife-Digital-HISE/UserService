@@ -142,7 +142,7 @@ public class UserController : ControllerBase
     }
     
     [HttpPut("{id:int}")]
-    [Authorize]
+    [Authorize(Roles = "Admin")]
     public async Task<ActionResult<UserDTO?>> Update(int id, UserDTO userDto)
     {
         _logger.LogInformation("Updating user with ID {UserId}", id);
@@ -162,11 +162,10 @@ public class UserController : ControllerBase
     }
     
     [HttpDelete("{id:int}")]
-    [Authorize]
+    [Authorize(Roles = "Admin")]
     public async Task<ActionResult> Delete(int id)
     {
         _logger.LogInformation("Deleting user with ID {UserId}", id);
-
         var existingUser = await _userRepository.GetById(id);
 
         if (existingUser == null)
@@ -174,7 +173,6 @@ public class UserController : ControllerBase
             _logger.LogError("User with ID {UserId} was not found for deletion", id);
             return NotFound();
         }
-
         bool deleted = await _userRepository.Delete(id);
 
         if (!deleted)
@@ -182,14 +180,9 @@ public class UserController : ControllerBase
             _logger.LogError("Failed to delete user with ID {UserId}", id);
             return StatusCode(500);
         }
-
         _logger.LogInformation("User with ID {UserId} was deleted", id);
         
-        await _publisher.PublishAsync("user/delete", new
-        {
-            UserId = id
-        });
-        
+        await _publisher.PublishAsync("user/delete", new { UserId = id });
         return NoContent();
     }
 }
