@@ -38,10 +38,9 @@ public class UserRepository : IUserRepository
         return await _users.Find(user => user.Email == email).FirstOrDefaultAsync();
     }
 
-    private static int _nextid = 1;
     public async Task<User?> Create(User user)
     {
-        user.Id = _nextid++;
+        user.Id = Random.Shared.Next(1, int.MaxValue);
             User? existingUser = await GetByEmail(user.Email);
 
             if (existingUser != null)
